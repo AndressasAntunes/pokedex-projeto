@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Pokédex</h1>
+            <p class="subtitulo">Pesquise pelo nome ou número do Pokémon</p>
+
+            <form method="POST" class="form-busca">
+                <input
+                    type="text"
+                    name="pokemon"
+                    placeholder="Ex: pikachu ou 25"
+                    class="campo-pesquisa"
+                >
+                <button type="submit" class="botao-buscar">Buscar</button>
+            </form>
+
+            {% if erro %}
+                <div class="mensagem-erro">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+            {% if pokemon %}
+                    <div class="resultado">
+
+                        {% if pokemon.imagem %}
+                            <div class="imagem-pokemon">
+                                <img src="{{ pokemon.imagem }}" alt="Imagem do Pokémon {{ pokemon.nome }}">
+                            </div>
+                        {% endif %}
+
+                        <h2>{{ pokemon.nome }}</h2>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h3>Número</h3>
+                            <p>{{ pokemon.id }}</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Tipos</h3>
+                            <p>{{ pokemon.tipos | join(', ') if pokemon.tipos else 'Não informado' }}</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Altura</h3>
+                            <p>{{ pokemon.altura }} m</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Peso</h3>
+                            <p>{{ pokemon.peso }} kg</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Habitat</h3>
+                            <p>{{ pokemon.habitat }}</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h3>Taxa de captura</h3>
+                            <p>{{ pokemon.taxa_captura }}</p>
+                        </div>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>Descrição</h3>
+                        <p>{{ pokemon.descricao }}</p>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>Habilidades</h3>
+                        <ul>
+                            {% for habilidade in pokemon.habilidades %}
+                                <li>{{ habilidade }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>Movimentos</h3>
+                        <ul>
+                            {% for movimento in pokemon.movimentos %}
+                                <li>{{ movimento }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="bloco">
+                        <h3>Linha evolutiva</h3>
+                        {% if pokemon.evolucoes %}
+                            <p>{{ pokemon.evolucoes | join(' → ') }}</p>
+                        {% else %}
+                            <p>Não informado</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="bloco">
+                        <h3>Localizações</h3>
+                        {% if pokemon.localizacoes %}
+                            <ul>
+                                {% for local in pokemon.localizacoes[:10] %}
+                                    <li>{{ local }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p>Não disponível</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            <div class="bloco lista-pokemon">
+                <h3>Lista de Pokémon da PokéAPI</h3>
+
+                <div class="pokemon-lista-grid">
+                    {% for item in lista_pokemons %}
+                        <div class="pokemon-item">
+                            #{{ item.id }} - {{ item.nome }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
